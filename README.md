@@ -11,9 +11,7 @@
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/许可证-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 许可证" /></a>
   &nbsp;
-  <a href="https://github.com/vercel-labs/agent-skills"><img src="https://img.shields.io/badge/Agent_Skills-兼容-24292f?style=flat" alt="兼容 Agent Skills" /></a>
-  &nbsp;
-  <a href="https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/更新日志-v2.0.0-24292f?style=flat" alt="更新日志" /></a>
+  <a href="https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/更新日志-v2.5.1-24292f?style=flat" alt="更新日志" /></a>
 </p>
 
 <p align="center">
@@ -26,8 +24,8 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="104"><a href="https://fluxionai.space/register?source=github&amp;campaign=github-tasteskill&amp;promo=TASTESKILL"><img src="public/images/sponsors/sidrune-ai.png" alt="Sidrune AI" width="80" height="80" /></a></td>
-    <td><sub><a href="https://fluxionai.space/register?source=github&amp;campaign=github-tasteskill&amp;promo=TASTESKILL"><strong>Sidrune AI</strong></a>：一个 API 接入 GPT、Claude 等主流模型。<br />通过这个链接注册可获 3 美元 API 额度。</sub></td>
+    <td align="center" width="104"><a href="https://serpapi.com/?utm_source=tasteskill"><img src="public/images/sponsors/serpapi-icon.svg" alt="SerpApi" width="72" height="72" /></a></td>
+    <td><a href="https://serpapi.com/?utm_source=tasteskill"><strong>SerpApi</strong></a> · 全球领先的搜索数据提供商，用 API 把搜索结果变成结构化、开发者可直接使用的信息。</td>
   </tr>
   <tr>
     <td align="center" width="104">
@@ -56,13 +54,17 @@
     <td align="center" width="104"><a href="https://www.sent.dm"><img src="public/images/sponsors/sentdm.png" alt="Sent.dm" width="52" height="52" /></a></td>
     <td><sub><a href="https://www.sent.dm"><strong>Sent.dm</strong></a> · SMS、WhatsApp 与 RCS 的消息 API</sub></td>
   </tr>
+  <tr>
+    <td align="center" width="104"><a href="https://www.brandpush.co/?utm_source=tasteskill&amp;utm_medium=sponsor"><img src="public/images/sponsors/brandpush-icon.svg" alt="BrandPush.co" width="52" height="52" /></a></td>
+    <td><sub><a href="https://www.brandpush.co/?utm_source=tasteskill&amp;utm_medium=sponsor"><strong>BrandPush.co</strong></a> · 做完了产品要发布？把它发到 ChatGPT 与 Google 会引用的新闻站点上。</sub></td>
+  </tr>
 </table>
 
-<p align="center"><sub><a href="https://github.com/sponsors/Leonxlnx">成为赞助者</a></sub></p>
+<p align="center"><sub>想赞助？发邮件到 <a href="mailto:leon@tasteskill.dev">leon@tasteskill.dev</a></sub></p>
 
-**Taste Skill（品味技能）** 是一组 Agent 技能，它让编码 Agent 去「做设计」，而不是拼出那个平均值的落地页。默认技能给 Agent 一套艺术指导、真实图片，以及一个在真实浏览器里检查自己作品的办法。
+**Taste Skill**（`tasteskill 2.5.1`）是一个 Agent 技能，让编码 Agent 做出 `figma.com`、`x.ai` 级别的专业公司网站，而不是拼出一个泛泛的落地页。每次构建都使用朴实的文案、一套设计系统、每屏一个区块、左右对齐的边缘、真实照片（客户没有照片时使用带许可的替身）、真实品牌图标与真实产品界面、首屏入场和每页一两个发牌 moment、安静的微交互，并把 shader 与滚动场景严格留给科技、游戏与软件页面；最后由真实浏览器里的检查器与完成闸门逐条验证。
 
-它建出来的页面，每一个都来自一份简短需求：
+这些页面来自早先 v2 运行时的同一份简短需求：
 
 <table>
   <tr>
@@ -77,26 +79,22 @@
 
 这些照片都是真实的，从开放档案里找出来，并由技能逐一署名（[署名清单](https://github.com/Leonxlnx/taste-skill/blob/main/examples/v2/CREDITS.md)）。可以看看[发布影片](https://github.com/Leonxlnx/taste-skill/releases/tag/v2.0.0)。
 
-<p align="center"><sub><a href="#安装">安装</a> · <a href="#v2-是怎么工作的">工作原理</a> · <a href="#技能">技能</a> · <a href="#常见问题">常见问题</a> · <a href="#支持本项目">赞助</a> · <a href="#许可证">许可证</a></sub></p>
+<p align="center"><sub><a href="#安装">安装</a> · <a href="#25-是怎么工作的">工作原理</a> · <a href="#工具">工具</a> · <a href="#已迁出的技能">已迁出的技能</a> · <a href="#常见问题">常见问题</a> · <a href="#支持本项目">赞助</a> · <a href="#许可证">许可证</a></sub></p>
 
 ## 安装
-
-```bash
-npx skills add https://github.com/Leonxlnx/taste-skill
-```
-
-这条命令会用 [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI 装上仓库里的每一个技能。只装一个的话，传入它的**安装名**：
 
 ```bash
 npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"
 ```
 
-默认技能用 **Node 22+** 运行它的脚本，并且需要一个已安装的 **Chrome、Edge 或 Chromium**。它不安装任何东西，也不需要 API Key；只有找图片时需要联网。
+这条命令会用 [`npx skills`](https://github.com/vercel-labs/agent-skills) CLI 装上这个技能。
+
+技能用 **Node 22+** 运行脚本，并需要一个已安装的 **Chrome、Edge 或 Chromium**（不在标准路径时设置 `CHROME_PATH`）。可选：PATH 里的 **ffmpeg**，用于 WebP 输出与 `photos.mjs` 里首屏照片的手机裁切。它不安装任何东西，也不需要 API Key；自带的 Wikimedia Commons 照片可以离线使用，只有下载额外照片或图标时才需要联网。
 
 <details>
 <summary>Claude Code 插件</summary>
 
-在 Claude Code 里运行。每个技能都带 `taste-skill:` 前缀，所以不会和你已有的技能撞名。
+在 Claude Code 里运行。技能带 `taste-skill:` 前缀，所以不会和你已有的技能撞名。
 
 ```
 /plugin marketplace add Leonxlnx/taste-skill
@@ -122,105 +120,71 @@ codex plugin add taste-skill@taste-skill
 <details>
 <summary>从克隆安装：链接而不是复制</summary>
 
-`./install.sh` 会把技能软链到 Claude Code 的技能目录（`--codex` 指向 Codex，`--all-agents` 两个都指），这样一次 `git pull` 就能原地更新它们。`./install.sh --list` 会列出所有安装名。
+`./install.sh` 会把技能软链到 Claude Code 的技能目录（`--codex` 指向 Codex，`--all-agents` 两个都指），这样一次 `git pull` 就能原地更新它们。在 Windows 的 Git Bash 上，它会建真实链接；不允许软链时建目录联接，并在遇到旧的复制文件夹时报错，而不是默默跳过。
 
 </details>
 
-已经装过了？重新运行一遍安装命令即可。安装名没有变过，旧版本也仍然以各自的安装名保留着（见[技能](#技能)）。
+已经装过了？重新运行一遍安装命令即可。安装名没有变过。想找旧的技能？见[已迁出的技能](#已迁出的技能)。
 
-## v2 是怎么工作的
+## 2.5 是怎么工作的
 
-默认技能出自一项对 247 个精选站点的研究。一次构建走六个步骤：
+用法是让你的 Agent 构建或改造一个公司网站：Agent 加载技能，把 `assets/` 复制进项目，从 `assets/starter.html` 起步，并在交付前跑完检查器。每次构建都先把客户的业务归类（`software`、`gaming`、`tech`、`product`、`service` 或 `place`），再逐屏规划页面，然后才写标记：
 
-1. 读取需求，列出只有这个客户才有的东西。
-2. 脚本从 20 个研究过的方向里发出三张牌，Agent 选一张。
-3. 立论：用一句话把客户自己的素材和那个方向的手法系在一起。
-4. 用开放馆藏里的真实图片与影像构建页面，并逐一署名。
-5. 在三个宽度下的真实浏览器里检查页面，发现套路就判失败。
-6. 看自己的截图，修掉最差的三处问题，最多三轮。
+1. **发牌与版式。** `scripts/start.mjs` 按页面类型发一套配色与一组 Google Fonts（`library/palettes.json`、`library/type.json`），`assets/layout/deal.mjs` 发十一种首屏版式之一（`split`、`centred`、`product`、`photo`、`place`、`collage`、`editorial`、`word`、`film`、`statement`、`triptych`）。
+2. **从一个系统起步。** `assets/starter.html`、`assets/system.css` 与 `assets/layout/layout.css` 保证桌面 1440×900 下每屏一个区块、左右内容边缘对齐、导航固定，并以单屏的 `footer.closing` 收尾。
+3. **展示真实产品界面与真实照片。** 软件与科技页用 `assets/ui/cards.css` 的 feature card 承载重写过的 HTML 产品界面片段（`assets/ui/`）与节点图（`assets/diagrams/`），真实品牌与界面 SVG 由 `scripts/icons.mjs` 在本地解析。地点、商店、餐饮与非技术产品页以策展照片（`scripts/photos.mjs`、`assets/photos/`）、字体与平涂颜色为主，署名收进页脚一行可展开的文字，图片下面没有说明。
+4. **效果只留给科技与游戏页。** Shader 地面（`scripts/effects.mjs`）、滚动场景（`assets/scenes/`）与程序化 3D 物件（`assets/objects/`）只发给 `software`、`tech` 与 `gaming` 页，并受四个 WebGL 上下文的上限约束，手机与 reduced motion 下都有静态回退。每个页面都有首屏入场，以及一到两个来自 `scripts/moments.mjs` 的 moment；咖啡馆、酒店、商店、工作室与服务只拿照片与字体主导的 moment，零 WebGL。
+5. **在真实浏览器里通过 HTTP 检查。** `scripts/consistency.mjs`、`assets/layout/check.mjs`、`scripts/perf.mjs` 与 `scripts/shoot.mjs` 在 headless Chrome 里以 `1440`、`1024`、`768` 与 `390` 渲染构建后的页面，在交付前抓住空白视觉、坏掉的 shader、对比度下跌、错位的分栏、区块高度漂移、占位文案、编造的街道门牌号与慢速网络下的图片空洞。随后 `scripts/gate.mjs` 守住收尾，直到没有可修的 FAIL，最多三轮。
 
-一次构建大约需要 30 到 45 分钟、几十万 tokens。细节见[更新日志](https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md)与[研究文档](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/references/research.md)。
+从 `2.1.x` 到 `2.5` 的具体变化见[更新日志](https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md)。
 
-## 技能
+## 工具
 
-每个技能只做一件事，你不必全都装。**安装名**就是传给 `--skill` 的那个值。
+一切都是技能文件夹里的普通 Node 22+ 脚本，谁也不安装任何东西。
 
-| 技能 | 安装名 | 说明 |
-| --- | --- | --- |
-| **[taste-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md)** | `design-taste-frontend` | v2。面向落地页、营销官网、作品集与产品页的艺术指导，任何技术栈都可用。工作方式如上。 |
+| 工具 | 做什么 |
+| --- | --- |
+| `scripts/start.mjs` | 按页面类型发一套配色与 Google Fonts，输出 `<head>` 链接与 `:root` 令牌。 |
+| `assets/layout/deal.mjs` | 从十一种实测过的首屏版式里发一张；`assets/layout/check.mjs` 用超长标题做压力测试。 |
+| `scripts/photos.mjs` | 按行业发策展照片，控制图片重量，写页脚那一行署名。 |
+| `scripts/icons.mjs` | 把真实品牌与界面图标解析成本地 SVG 文件。 |
+| `scripts/effects.mjs`、`scripts/moments.mjs` | 为科技、游戏与软件页发 shader 地面，为每一类页面发 moment。 |
+| `scripts/gate.mjs`、`scripts/copy-lint.mjs` | 完成闸门（同时也是 Stop hook）与它运行的文案检查器。 |
+| `scripts/consistency.mjs` | 检查器：在 headless Chrome 里通过 HTTP 以 `1440`、`1024`、`820`、`768`、`390` 渲染页面，逐条打印 PASS、WARN 或 FAIL。 |
+| `scripts/perf.mjs`、`scripts/shoot.mjs` | 页面重量与速度，以及整页和逐区块截图。 |
 
-<details>
-<summary>针对特定任务的技能（8 个）</summary>
+首次运行，在项目文件夹里（发牌同时会在那里启动完成闸门）：`node scripts/start.mjs deal --page software`（类型：`software`、`gaming`、`tech`、`product`、`service`、`place`）。检查构建好的页面：`node scripts/consistency.mjs <url 或文件> --page <类型>`。
 
-| 技能 | 安装名 | 说明 |
-| --- | --- | --- |
-| **[redesign-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/redesign-skill/SKILL.md)** | `redesign-existing-projects` | 已有项目：先审计界面，再修布局、留白、层级与样式。 |
-| **[image-to-code-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/image-to-code-skill/SKILL.md)** | `image-to-code` | 先生成网站参考图，分析它们，再实现与之匹配的前端。 |
-| **[gpt-tasteskill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/gpt-tasteskill/SKILL.md)** | `gpt-taste` | 面向 GPT 与 Codex 的更严格变体：更高的布局差异度、更强的动效方向感。 |
-| **[soft-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/soft-skill/SKILL.md)** | `high-end-visual-design` | 冷静、精致的界面：柔和对比、充足留白、弹性动效。 |
-| **[minimalist-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/minimalist-skill/SKILL.md)** | `minimalist-ui` | 编辑型产品界面，克制的配色，清晰的结构。 |
-| **[brutalist-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/brutalist-skill/SKILL.md)** | `industrial-brutalist-ui` | 强硬的机械感语言：瑞士字体、锐利的尺度对比、实验性布局。 |
-| **[stitch-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/stitch-skill/SKILL.md)** | `stitch-design-taste` | 为 Google Stitch 准备的规则，可导出 `DESIGN.md`。 |
-| **[output-skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/output-skill/SKILL.md)** | `full-output-enforcement` | 应对模型交半成品：完整输出，禁止占位注释。 |
+## 已迁出的技能
 
-</details>
+这个仓库只有一个技能：`design-taste-frontend`。其余技能搬到了各自的仓库，安装名不变：
 
-<details>
-<summary>图像生成类技能（3 个）</summary>
+| 安装名 | 现在的位置 |
+| --- | --- |
+| `high-end-visual-design`、`minimalist-ui`、`industrial-brutalist-ui`、`gpt-taste`、`stitch-design-taste`、`design-taste-frontend-v1`、`design-taste-frontend-v2-experimental` | **[Leonxlnx/taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics)** |
+| `imagegen-frontend-web`、`imagegen-frontend-mobile`、`brandkit`、`image-to-code` | **[Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills)** |
+| `redesign-existing-projects` | 已并入 `design-taste-frontend`：它会在改动前先在真实浏览器里审计现有页面 |
+| `full-output-enforcement` | 已移除。同样的问题请看 **[Leonxlnx/unlazy](https://github.com/Leonxlnx/unlazy)** |
 
-这些技能只产出设计图，不写代码。配合 ChatGPT Images、Codex 图像模式，或任何能生图的 Agent 使用，然后把画面交给你的编码 Agent。
-
-| 技能 | 安装名 | 说明 |
-| --- | --- | --- |
-| **[imagegen-frontend-web](https://github.com/Leonxlnx/taste-skill/blob/main/skills/imagegen-frontend-web/SKILL.md)** | `imagegen-frontend-web` | 网站构图：首屏、落地页、多区块页面。 |
-| **[imagegen-frontend-mobile](https://github.com/Leonxlnx/taste-skill/blob/main/skills/imagegen-frontend-mobile/SKILL.md)** | `imagegen-frontend-mobile` | iOS、Android 与跨平台的移动端屏幕与流程。 |
-| **[brandkit](https://github.com/Leonxlnx/taste-skill/blob/main/skills/brandkit/SKILL.md)** | `brandkit` | 品牌套件板：Logo 方向、配色、字体、应用。 |
-
-</details>
-
-### 我该用哪个？
-
-- 要做新的公开页面：**taste-skill**。
-- 要改一个已经存在的页面：**redesign-skill**。
-- 视觉方向已经定了：**soft-skill**、**minimalist-skill** 或 **brutalist-skill**。
-- 想先要图、再要代码：用某个图像生成技能，或者用 **image-to-code-skill** 一条链路走完。
-- Agent 总是把输出砍短：加上 **output-skill**。
-
-<details>
-<summary>taste-skill 的旧版本</summary>
-
-为依赖它们确切行为的项目保留。
-
-| 技能 | 安装名 | 说明 |
-| --- | --- | --- |
-| **[taste-skill-v2-experimental](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill-v2-experimental/SKILL.md)** | `design-taste-frontend-v2-experimental` | 单文件、三旋钮驱动的重写版，是 v2 成为默认之前的默认技能。 |
-| **[taste-skill-v1](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill-v1/SKILL.md)** | `design-taste-frontend-v1` | 最初的版本。 |
+从新仓库按原安装名安装：
 
 ```bash
-npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend-v2-experimental"
-npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend-v1"
+npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill "high-end-visual-design"
 ```
-
-这两个版本的文件顶部都有三个 1 到 10 的旋钮：**DESIGN_VARIANCE**（居中规整 → 非对称）、**MOTION_INTENSITY**（只有悬停 → 滚动驱动）、**VISUAL_DENSITY**（宽敞 → 密集）。v2 没有旋钮：它的方向来自抽牌，它的边界来自检查器。
-
-</details>
 
 ## 常见问题
 
-**默认技能需要什么？**
-Node 22 或更高版本，以及 Chrome、Edge 或 Chromium。它不安装任何东西，也不用 API Key；只有找图片时需要联网。
+**这个技能需要什么？**
+Node 22 或更高版本，以及 Chrome、Edge 或 Chromium；ffmpeg 是可选项（WebP 照片与首屏照片的手机裁切）。它不安装任何东西，也不用 API Key。自带的 Commons 照片存在本地；只有下载额外照片、Google Fonts 或品牌图标时才需要联网。
 
-**图片从哪里来，我能用吗？**
-来自 Wikimedia Commons、Openverse、大都会艺术博物馆这类开放馆藏。技能只提供公共领域、CC0、CC BY 与 CC BY-SA 的文件，并把署名放在页面上。你有自己的照片时直接替换掉它们。
+**照片从哪里来，我能用吗？**
+来自技能策展的照片库（`assets/photos/photos.json`，包含自带的 Wikimedia Commons WebP 照片集与 Unsplash 照片），由 `scripts/photos.mjs` 发牌。库里的照片用于行业与材质细节（客户还没有照片时，会明确标注为草案替身），不会冒充成客户自己的房间、员工或产品，并统一署在页脚一行可展开的文字里（`photos.mjs credits`）。
 
 **支持 React、Vue、Svelte、纯 HTML 吗？**
-支持。这些规则约束的是设计，不是某个框架。
+空文件夹会用 `assets/starter.html` 生成静态页面。已有的 React、Vue、Svelte、Astro 或 Tailwind 项目会在自己的技术栈里构建，技能素材从项目的 public 目录提供；要求 Next.js 的简报表会构建静态导出。浏览器检查跑在已提供或已构建的页面上。
 
-**它是给仪表盘和应用界面用的吗？**
-不是。默认技能面向对外的公开页面。产品界面请用 **minimalist-skill** 或 **soft-skill**。
-
-**跑一次要多久、贵不贵？**
-约 30 到 45 分钟、几十万 tokens。开销的大头在最后「回看」这一步：项目没有自己的照片时，找图与画图会占掉大部分时间。
+**页面什么时候会有 shader 或滚动效果？**
+只有 `software`、`tech`（技术硬件）与 `gaming` 页面有 shader，并且始终受四个 WebGL 上下文预算约束，手机与 reduced motion 下都有静态回退。地点、商店、咖啡馆、酒店、工作室、服务与日常实体产品保持安静：照片、锐利的字体与平涂颜色，加上首屏入场和一两个照片或字体主导的 moment。
 
 ## 支持本项目
 
@@ -241,9 +205,9 @@ Node 22 或更高版本，以及 Chrome、Edge 或 Chromium。它不安装任何
   </tr>
 </table>
 
-<details>
-<summary>社区赞助者</summary>
+### 社区赞助者
 
+<p>
 <a href="https://github.com/dnakov"><img src="https://github.com/dnakov.png" width="40" height="40" style="border-radius:50%" alt="dnakov" title="dnakov" /></a>
 <a href="https://github.com/AkramReshad"><img src="https://github.com/AkramReshad.png" width="40" height="40" style="border-radius:50%" alt="AkramReshad" title="AkramReshad" /></a>
 <a href="https://github.com/ajmalaksar25"><img src="https://github.com/ajmalaksar25.png" width="40" height="40" style="border-radius:50%" alt="ajmalaksar25" title="ajmalaksar25" /></a>
@@ -267,6 +231,8 @@ Node 22 或更高版本，以及 Chrome、Edge 或 Chromium。它不安装任何
 <a href="https://github.com/AnthonyLiuVa"><img src="https://github.com/AnthonyLiuVa.png" width="40" height="40" style="border-radius:50%" alt="AnthonyLiuVa" title="AnthonyLiuVa" /></a>
 <a href="https://github.com/Wolfy18"><img src="https://github.com/Wolfy18.png" width="40" height="40" style="border-radius:50%" alt="Wolfy18" title="Wolfy18" /></a>
 <a href="https://github.com/Gigslol"><img src="https://github.com/Gigslol.png" width="40" height="40" style="border-radius:50%" alt="Gigslol" title="Gigslol" /></a>
+<a href="https://github.com/moritz-mode"><img src="https://github.com/moritz-mode.png" width="40" height="40" style="border-radius:50%" alt="moritz-mode" title="moritz-mode" /></a>
+</p>
 
 <p align="center">
  <a href="https://www.star-history.com/leonxlnx/taste-skill">
@@ -278,15 +244,9 @@ Node 22 或更高版本，以及 Chrome、Edge 或 Chromium。它不安装任何
  </a>
 </p>
 
-</details>
+<sub>反馈请开 Issue 或 PR，或私信 [@lexnlin](https://x.com/lexnlin) / [@blueemi99](https://x.com/blueemi99)，也可发邮件至 [hello@tasteskill.dev](mailto:hello@tasteskill.dev)。</sub>
 
-<p align="center"><sub>反馈请开 Issue 或 PR，或私信 <a href="https://x.com/lexnlin">@lexnlin</a> / <a href="https://x.com/blueemi99">@blueemi99</a>，也可发邮件至 <a href="mailto:hello@tasteskill.dev">hello@tasteskill.dev</a>。</sub></p>
-
-<p align="center"><sub>Taste Skill 没有官方发行的代币、硬币或加密项目。任何使用作者姓名、形象或本项目名义的代币都与作者无关，也未获得认可。</sub></p>
-
-## 研究
-
-塑造这些技能的背景研究位于 [`research/`](https://github.com/Leonxlnx/taste-skill/tree/main/research)，其中 [LLM 输出截断研究](https://github.com/Leonxlnx/taste-skill/tree/main/research/laziness) 解释了模型为什么会交半成品，以及如何补救。
+<sub>Taste Skill 没有官方发行的代币、硬币或加密项目。任何使用作者姓名、形象或本项目名义的代币都与作者无关，也未获得认可。</sub>
 
 ## 许可证
 

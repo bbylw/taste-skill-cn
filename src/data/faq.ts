@@ -7,49 +7,29 @@ export type Faq = {
 
 export const FAQ: Faq[] = [
   {
-    q: '默认技能需要什么前置条件？',
-    a: 'Node 22 或更高版本，以及一个已安装的 Chrome、Edge 或 Chromium。它不安装任何东西，也不需要 API Key；只有检索图片时需要联网，图片之外的步骤都能离线完成。',
+    q: '这个技能需要什么前置条件？',
+    a: 'Node 22 或更高版本，以及一个已安装的 Chrome、Edge 或 Chromium（不在标准路径时设置 CHROME_PATH）。ffmpeg 是可选项，用于 WebP 输出和首屏照片的手机裁切。它不安装任何东西，也不需要 API Key；自带的 Commons 照片可以离线使用，只有下载额外照片、Google Fonts 或品牌图标时才需要联网。',
     tag: '前置条件',
   },
   {
-    q: '页面里的图片从哪里来？我能用吗？',
-    a: '来自开放馆藏：Wikimedia Commons、Openverse、大都会艺术博物馆、芝加哥艺术博物馆等。技能只挑选允许商用的许可（公共领域、CC0、CC BY、CC BY-SA），并把署名放在页面上、写进项目里的 credits 记录。一旦你有自己的产品照或实拍图，直接替换掉它们即可。',
-    tag: '图片',
+    q: '页面里的照片从哪里来？我能用吗？',
+    a: '优先使用客户自己的照片。客户还没有照片时，技能从按行业策展的照片库里发牌（包含自带的 Wikimedia Commons WebP 照片集与 Unsplash 照片），或者用 photos.mjs 检索 Commons 上允许许可的大尺寸图片。库里的照片只用于行业与材质细节，或明确标注为客户尚未提供照片时的草案替身，不会冒充成客户自己的房间、员工或产品，并统一署在页脚那一行可展开的署名里。',
+    tag: '照片',
   },
   {
     q: '支持 React、Vue、Svelte、纯 HTML 吗？',
-    a: '支持。这些规则约束的是设计意图，不是某个框架的 API。无论你用什么栈，得到的都是同一套设计判断力。',
+    a: '支持。空文件夹会用 assets/starter.html 生成静态页面；已有的 React、Vue、Svelte、Astro 或 Tailwind 项目会在自己的技术栈里构建，技能素材从项目的 public 目录提供；要求 Next.js 时会构建静态导出，并在构建后的页面上检查。',
     tag: '框架',
   },
   {
-    q: '它能用来做仪表盘和应用界面吗？',
-    a: '默认技能不是为这个场景写的，它面向对外的公开页面：落地页、营销官网、作品集、产品页。要做产品界面，请叠加 minimalist-skill 或 soft-skill。',
-    tag: '适用场景',
+    q: '什么时候会用到 shader 或滚动效果？',
+    a: '只有 software、tech（技术硬件）和 gaming 页面会拿到 shader、滚动场景与 3D 物件，并且受四个 WebGL 上下文的上限约束，手机与 reduced motion 下都有静态回退。地点、商店、咖啡馆、酒店、工作室、服务和日常实体产品保持安静：照片、锐利的字体与平涂颜色，只保留首屏入场和一两个照片或字体主导的 moment。',
+    tag: '动效',
   },
   {
-    q: '它和其他 AI 设计技能有什么不同？',
-    a: '三点：一是方向来自研究过的库而不是模型的平均品味（二十个方向、48 种首屏构图、172 种分区构图、44 套免费字体系统、56 套配色、420 张照片、11 种动效）；二是有真实浏览器里的检查器，规则是被量出来的；三是有「看自己的截图再修」的回路。',
-    tag: '差异',
-  },
-  {
-    q: 'SKILL.md 是什么？',
-    a: '一种可移植的指令文件，Agent 可以自动加载。用 npx skills add 安装，或者直接把文件复制进你的仓库、粘贴进对话里都可以。注意 v2 不再是一个单文件，而是一个文件夹：SKILL.md 加上九份参考文件、一个方向库和四个脚本。',
-    tag: '概念',
-  },
-  {
-    q: '图像生成类技能也能用 npx skills add 安装吗？',
-    a: '可以。它们和代码类技能一起放在 skills/ 目录下，同一个 CLI 就能发现并安装它们。',
-    tag: '安装',
-  },
-  {
-    q: '怎么从旧版本升级，或者反过来固定旧版本？',
-    a: '重新运行一次安装命令即可原地覆盖，安装名没有变过。如果要固定到上一版默认（v2 experimental），装 design-taste-frontend-v2-experimental；要最初的版本，装 design-taste-frontend-v1。',
+    q: '以前的那些技能去哪了？',
+    a: '现在仓库里只有 design-taste-frontend 一个技能。soft、minimalist、brutalist、gpt-taste、Stitch、v1 与 v2-experimental 搬到 Leonxlnx/taste-skill-classics；imagegen-frontend-web、imagegen-frontend-mobile、brandkit 与 image-to-code 搬到 Leonxlnx/imagegen-skills，安装名都没有变。redesign-existing-projects 已并入默认技能，full-output-enforcement 已移除。',
     tag: '版本',
-  },
-  {
-    q: '跑一次要多久、贵不贵？',
-    a: '一次完整构建大约 30 到 45 分钟，消耗几十万 tokens。开销的大头在「回看」这一步：当项目没有自己的照片时，找图和画图会占掉大部分时间与额度。',
-    tag: '成本',
   },
   {
     q: 'Taste Skill 有官方代币吗？',

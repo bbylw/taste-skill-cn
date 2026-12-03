@@ -9,7 +9,7 @@ export type Example = {
   wide?: boolean;
 };
 
-/** 上游 v2 示例：每个页面都由一份简短需求直接构建 */
+/** 上游早先 v2 运行的示例：每个页面都由一份简短需求直接构建 */
 export const EXAMPLES: Example[] = [
   {
     title: 'Böhne & Söhne · 店面',

@@ -18,9 +18,182 @@ export type Release = {
 /** 内容取自上游 CHANGELOG.md，按中文阅读习惯重组 */
 export const RELEASES: Release[] = [
   {
+    version: '2.5.1',
+    date: '2026-11-07',
+    current: true,
+    summary:
+      '对 2.5.0 的 44 个站点实测：构建会一直迭代到检查器干净，每一页都动一点，没有照片的产品用照片展示，配色贴合行业，手机上没有任何东西压在别的东西上。',
+    groups: [
+      {
+        heading: '完成闸门',
+        items: [
+          'gate.mjs 在构建第一步启动，gate.mjs index.html 跑检查器与版式检查，最后只留一行：GATE: PASS / FAIL / OPEN / SETUP / ERROR / OFF。',
+          '最多三轮；两个检查器 WARN 被升为 FAIL：首屏没有入场（hero-enter）与整页没有发牌 moment（moment-none）。',
+          '误判的 FAIL 可在 .taste-skill/waivers.json 里带理由豁免，最多五个；报告开头列出 GATE 行、豁免与所有未关闭的 FAIL。',
+          '在 Claude Code 里作为 Stop hook 运行；Codex 与 Antigravity 用各自的 hook 文件调用同一条命令。闸门不会困住 Agent：拦截次数有上限，崩溃或框架壳只拦一次。',
+        ],
+      },
+      {
+        heading: '每一页都有动效',
+        items: [
+          '每个首屏加载时入场一次：h1 逐行升起，正文与按钮跟上，图片从 1.05 落定，全程约一秒；无脚本、打印与 reduced motion 下按静态呈现。',
+          '每页发一个 moment，长页两个。咖啡馆、商店、工作室与服务只用照片与字体主导的 moment，零 WebGL。',
+          '新增 photo-chapters、picture-develops、word-highlight、pinned-chapters；退役 lines-rise、window-parallax、word-rotate。',
+        ],
+      },
+      {
+        heading: '产品与照片',
+        items: [
+          '没有客户照片的实体产品、硬件或游戏，用同类物品的授权替身照片展示，并逐张列进报告。',
+          'photos.mjs search 向 Wikimedia Commons 检索大尺寸、允许许可的 JPEG，排除 NC / ND、绘画、地图、Logo 与渲染图。',
+          '只有简报表明确要求 3D 或渲染时，才制作产品渲染；游戏没有美术时，用其世界设定的替身照片压上大字名称。',
+          '设置 TASTE_SKILL_RECENT 可跨项目共享最近用过的照片与配色，避免两家店从同一张照片开始。',
+        ],
+      },
+      {
+        heading: '配色、文案与无障碍',
+        items: [
+          '每套配色标注适用行业，start.mjs deal --trade cafe 会优先发该行业的牌；新增八套浅色配色，地点类行业有七到十三套可发。',
+          '新增文案层 copy-voice、copy-registers、copy-moves、copy-tells 与 copy-lint.mjs，约 30ms 扫一页；模型腔超过预算即 FAIL，品牌名里的词只 WARN。',
+          '检查器新增可访问名称、alt、可见标签、标题层级、Tab 焦点环、跳转链接、菜单状态、lang、标题、描述与分享标签检查。',
+          'starter 增加 head 区块、跳转链接、lang 与带逐字段错误提示的 booking-form。',
+        ],
+      },
+      {
+        heading: '手机与检查器',
+        items: [
+          '手机上区块至少一屏并随内容增长，不再固定高度把最后几行压到下一屏；链接、导航名、页脚链接与小按钮都是 44px 目标。',
+          '新增 collide（文字压文字、图片压按钮、固定栏盖内容）、tap-size 与 320 宽度检查；empty-area 在 35% 警告、50% 失败。',
+          '修掉六个会误判技能自带首屏的假阳性；11 个首屏 demo、starter 与两个 in-page 页面在 1440 与 390 全部无 FAIL。',
+          '空文件夹生成静态页面；现有项目用自己的技术栈；要求 Next.js 时构建静态导出并在构建后的页面上检查。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.5.0',
+    date: '2026-11-05',
+    summary:
+      '围绕 figma.com、x.ai 级别的专业公司网站彻底重建，替换 2.1.x 的方向表与应用界面流水线。',
+    groups: [
+      {
+        heading: '重建后的页面系统',
+        items: [
+          '所有构建从 starter.html、system.css、system.js 与 assets/layout 起步；首屏独占第一屏，正文区块与页脚按 1440×900 规划成一到两屏。',
+          'deal.mjs 发十一种实测过的首屏版式：split、centred、product、photo、place、collage、editorial、word、film、statement、triptych。',
+          '页面先声明业务类型：software、gaming、tech、product、service 或 place；shader、滚动场景与 3D 物件只发给前三类，并受四个 WebGL 上下文上限约束。',
+        ],
+      },
+      {
+        heading: '真实素材与检查',
+        items: [
+          'assets/ui 提供 19 个真实产品界面片段，配合 feature card 面板、交互组件与节点图展示软件产品。',
+          'photos.mjs 按行业发 Unsplash 与 Commons 照片，控制图片重量，禁止图片说明，统一写一行页脚署名。',
+          'icons.mjs 把真实品牌、文件类型与界面图标解析成本地 SVG；不再手绘假图标。',
+          'consistency.mjs 替换 inspect.mjs 与 lint.mjs，在 1440、1024、768、390 上运行 100 多项真实浏览器检查。',
+          '没有照片的实体产品用 JSON 规格在真实材质里渲染，产品首屏必须占内容宽度的 60% 以上；同一个实物整件最多出现在三个区块。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.5',
+    date: '2026-10-25',
+    summary: '社区反馈的一批修复。',
+    groups: [
+      {
+        heading: '修复',
+        items: [
+          'charts.js 与 Stage.split 会转义插入的文字，用户数据里的图表标签或标题不能再注入标记。',
+          '同时使用多个平板宽度时，--widths 不再丢失 1024 与 768 的截图。',
+          '每个控件都能用键盘操作并有可访问名称；控件用自身形态解释自己，而不是靠旁边的一句话。',
+          'Boska、Erode 与 Sentient 请求斜体字重，浏览器不再伪造斜体。',
+          'edge-text 在读者真正看到文字的位置测量，被省略号截断的行不再误判。',
+          '最后一步检查改为在生产构建上运行；检查器发现 Vite、webpack 或 Next 开发服务器时会警告。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.4',
+    date: '2026-10-20',
+    summary: '修掉浏览器 profile 互相删除的问题，并让清理变得安全。',
+    groups: [
+      {
+        heading: '修复',
+        items: [
+          '一次检查可能删掉另一次仍在运行的检查所用的 Chrome profile；现在每个 profile 带 owner 文件，只在确认机器与进程都已死亡时才清理。',
+          '没有 owner 文件的旧 profile 不会被自动删除，需要手动清理临时目录里的 ad-chrome-* 文件夹。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.3',
+    date: '2026-10-19',
+    summary: '一个仓库，一个技能。design-taste-frontend 本身没有变化。',
+    groups: [
+      {
+        heading: '仓库结构',
+        items: [
+          '经典技能搬到 Leonxlnx/taste-skill-classics：high-end-visual-design、minimalist-ui、industrial-brutalist-ui、gpt-taste、stitch-design-taste、design-taste-frontend-v1 与 design-taste-frontend-v2-experimental，安装名与文件不变。',
+          '品牌、图像生成与 redesign 的指针文件夹被移除；imagegen 系列已在 Leonxlnx/imagegen-skills，redesign 已并入 design-taste-frontend。',
+          '移除 research/laziness、过时的 skills/llms.txt、skill.sh 与未使用的图片。',
+          'README 改用语标，TasteCode 横幅在暗色模式下更醒目，徽章更少，社区赞助者始终显示。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.2',
+    date: '2026-10-19',
+    summary: '修掉技能在 Claude Code 里静默不加载的问题。',
+    groups: [
+      {
+        heading: '修复',
+        items: [
+          'description 里未加引号的冒号让 YAML frontmatter 解析失败，技能被静默丢弃；现在改成折叠块标量。',
+          '新增 frontmatter 测试与 GitHub Actions：每次推送都检查所有 SKILL.md、插件清单、注册表与脚本语法。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.1',
+    date: '2026-10-19',
+    summary: '只需要记住一个技能，其余旧技能改为按名调用。',
+    groups: [
+      {
+        heading: '变化',
+        items: [
+          '经典技能改为按名显式调用，不再被模型自动选中。',
+          '重设计并入 taste-skill：SKILL.md 增加完整的改造路线，先在真实浏览器里记录改动前，再保留技术栈、内容与有效的部分，依次改字体、颜色、框架与组件状态。',
+          '图像生成技能搬到 Leonxlnx/imagegen-skills，安装名不变。',
+          'full-output-enforcement 被移除；Claude Code 分成 taste-skill 与 taste-skill-classics 两个插件。',
+        ],
+      },
+    ],
+  },
+  {
+    version: '2.1.0',
+    date: '2026-10-19',
+    summary: '为滚动场景打地基，并让应用界面成为默认技能的一部分。',
+    groups: [
+      {
+        heading: '新增',
+        items: [
+          'assets/scenes 的 stage.js 与 stage.css：用原生滚动驱动粘性舞台，可选 Lenis 平滑，触摸与 reduced motion 下关闭。',
+          'scenes.mjs 在桌面与手机上逐段拍摄场景，inspect.mjs --film 拍整段滚动，场景没启动或静止即判失败。',
+          '软件产品页面把展示的每个界面片段都建成真实应用的一部分：真实数据、真实图表、真实空态。',
+          '新增应用界面路线：仪表盘、后台、设置与收件箱有自己的构建流程与检查规则。',
+        ],
+      },
+    ],
+  },
+  {
     version: '2.0.0',
     date: '2026-10-13',
-    current: true,
+    current: false,
     summary: 'taste-skill 变成 v2：从一份说明书变成一个带方向库、真实图片流程和真实浏览器检查器的技能文件夹。',
     groups: [
       {

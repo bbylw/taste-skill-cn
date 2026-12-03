@@ -13,10 +13,10 @@ export type Sponsor = {
 /** 页面顶部的赞助商 */
 export const SPONSORS: Sponsor[] = [
   {
-    name: 'Sidrune AI',
-    url: 'https://fluxionai.space/register?source=github&campaign=github-tasteskill&promo=TASTESKILL',
-    blurb: '一个 API 接入 GPT、Claude 等主流模型。通过这个链接注册可获 3 美元 API 额度。',
-    logo: '/images/sponsors/sidrune-ai.png',
+    name: 'SerpApi',
+    url: 'https://serpapi.com/?utm_source=tasteskill',
+    blurb: '做搜索数据 API，把搜索引擎结果变成结构化、开发者可直接使用的信息。',
+    logo: '/images/sponsors/serpapi-icon.svg',
     logoPad: true,
   },
   {
@@ -43,6 +43,12 @@ export const SPONSORS: Sponsor[] = [
     url: 'https://www.sent.dm',
     blurb: 'SMS、WhatsApp 与 RCS 的消息 API。',
     logo: '/images/sponsors/sentdm.png',
+  },
+  {
+    name: 'BrandPush.co',
+    url: 'https://www.brandpush.co/?utm_source=tasteskill&utm_medium=sponsor',
+    blurb: '把你做的东西发布到 ChatGPT 与 Google 会引用的新闻站点上。',
+    logo: '/images/sponsors/brandpush-icon.svg',
   },
 ];
 
@@ -96,4 +102,5 @@ export const COMMUNITY_SPONSORS: string[] = [
   'AnthonyLiuVa',
   'Wolfy18',
   'Gigslol',
+  'moritz-mode',
 ];

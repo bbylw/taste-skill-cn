@@ -9,11 +9,11 @@ export const SITE = {
   shortName: 'Taste Skill',
   tagline: '面向 AI Agent 的反套路前端框架',
   description:
-    'Taste Skill 是一组可移植的 Agent 技能，让编码 Agent 去「做设计」而不是拼出千篇一律的落地页。v2 从 247 个精选站点研究中得出方向库，用真实图片与真实浏览器检查器把「不套路」变成硬性标准。',
+    'Taste Skill 是一个 Agent 技能，让编码 Agent 做出 figma.com、x.ai 级别的专业公司网站，而不是拼出千篇一律的落地页。它按业务类型分类，用一套版式系统、真实照片、真实品牌图标与产品界面构建，并由真实浏览器里的检查器与完成闸门逐条验证。',
   url: 'https://taste.ndjp.net',
   locale: 'zh-CN',
-  version: '2.0.0',
-  versionDate: '2026-10-13',
+  version: '2.5.1',
+  versionDate: '2026-11-07',
 } as const;
 
 export const LINKS = {
@@ -21,9 +21,11 @@ export const LINKS = {
   upstreamStars: 'https://github.com/Leonxlnx/taste-skill/stargazers',
   upstreamIssues: 'https://github.com/Leonxlnx/taste-skill/issues',
   upstreamChangelog: 'https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md',
-  upstreamResearch: 'https://github.com/Leonxlnx/taste-skill/tree/main/research',
   upstreamLicense: 'https://github.com/Leonxlnx/taste-skill/blob/main/LICENSE',
   upstreamInstallScript: 'https://github.com/Leonxlnx/taste-skill/blob/main/install.sh',
+  classicsRepo: 'https://github.com/Leonxlnx/taste-skill-classics',
+  imagegenRepo: 'https://github.com/Leonxlnx/imagegen-skills',
+  unlazyRepo: 'https://github.com/Leonxlnx/unlazy',
   tastecode: 'https://tastecode.dev',
   tastecodeRepo: 'https://github.com/Leonxlnx/tastecode',
   tasteskillSite: 'https://tasteskill.dev',
@@ -44,12 +46,11 @@ export type NavItem = {
 };
 
 export const NAV: NavItem[] = [
-  { href: '/skills', label: '技能', hint: '默认技能、专项技能与图像生成技能' },
+  { href: '/skills', label: '技能', hint: '默认技能与已迁出的技能' },
   { href: '/install', label: '安装', hint: '一行命令，或装成编辑器插件' },
-  { href: '/workflow', label: '工作原理', hint: 'v2 的六个步骤与检查器规则' },
+  { href: '/workflow', label: '工作原理', hint: '2.5 的构建流程与检查器' },
   { href: '/examples', label: '示例', hint: '由技能构建的真实页面' },
   { href: '/changelog', label: '更新日志', hint: '按版本记录的变化' },
-  { href: '/research', label: '研究', hint: '支撑这些结论的背景研究' },
   { href: '/faq', label: '常见问题', hint: '安装、图片、适用场景' },
 ];
 
@@ -62,7 +63,6 @@ export const FOOTER_LINKS: { group: string; items: { href: string; label: string
       { href: '/workflow', label: '工作原理' },
       { href: '/examples', label: '示例' },
       { href: '/changelog', label: '更新日志' },
-      { href: '/research', label: '研究' },
       { href: '/faq', label: '常见问题' },
     ],
   },
@@ -71,7 +71,8 @@ export const FOOTER_LINKS: { group: string; items: { href: string; label: string
     items: [
       { href: LINKS.upstreamRepo, label: 'GitHub 仓库', external: true },
       { href: LINKS.upstreamChangelog, label: 'CHANGELOG', external: true },
-      { href: LINKS.upstreamResearch, label: 'research/', external: true },
+      { href: LINKS.classicsRepo, label: 'taste-skill-classics', external: true },
+      { href: LINKS.imagegenRepo, label: 'imagegen-skills', external: true },
       { href: LINKS.tasteskillSite, label: 'tasteskill.dev', external: true },
       { href: LINKS.tastecode, label: 'tastecode.dev', external: true },
     ],

@@ -1,22 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import DirectionDeal from '../components/DirectionDeal.tsx';
 import CodeBlock from '../components/CodeBlock.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { LINKS, SITE } from '../data/site';
-import { STEPS } from '../data/workflow';
-import { LIBRARY, STUDY } from '../data/directions';
-import { DEFAULT_SKILL, IMAGE_SKILLS, LEGACY_SKILLS, TASK_SKILLS } from '../data/skills';
+import { HERO_LAYOUTS, PAGE_KINDS, STEPS } from '../data/workflow';
+import { DEFAULT_SKILL, MOVED_GROUPS } from '../data/skills';
 import { EXAMPLES } from '../data/examples';
 import { COMMUNITY_SPONSORS, SPONSORS, SUPPORTERS } from '../data/sponsors';
 
-const quickRows = [DEFAULT_SKILL, ...TASK_SKILLS, ...IMAGE_SKILLS, ...LEGACY_SKILLS];
 const homeExamples = [EXAMPLES[0], EXAMPLES[1]];
-const studyStats = [
-  { value: String(STUDY.sites), label: '精选站点研究' },
-  { value: '20', label: '研究方向' },
-  { value: '172', label: '分区构图' },
-  { value: '0', label: '检查器失败项' },
+const homeStats = [
+  { value: '6', label: '业务类型' },
+  { value: '11', label: '首屏版式' },
+  { value: '19', label: '产品界面片段' },
+  { value: '4', label: 'WebGL 上下文上限' },
 ];
 ---
 
@@ -34,7 +31,7 @@ const studyStats = [
     <div class="mt-12 grid items-end gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
       <div>
         <p class="t-lead" data-reveal style="--reveal-delay:80ms">
-          一组可移植的 Agent 技能。它先盘点客户独有的东西，再从一个研究方向库里抽牌，用真实图片把页面建起来，最后在一个真实浏览器里把自己的作品量一遍。
+          一个 Agent 技能。它先把客户归到六类业务里，再按行业发配色、字体与首屏版式，用真实照片、真实品牌图标与真实产品界面构建，最后由真实浏览器里的检查器与完成闸门逐条验证。
         </p>
         <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--reveal-delay:160ms">
           <a href="/install" class="btn btn-ink">快速安装 <span aria-hidden="true">→</span></a>
@@ -43,7 +40,7 @@ const studyStats = [
 
         <dl class="mt-12 grid max-w-[30rem] grid-cols-2 gap-x-8 gap-y-6">
           {
-            studyStats.map((s, i) => (
+            homeStats.map((s, i) => (
               <div data-reveal style={`--reveal-delay:${240 + i * 60}ms`}>
                 <dt class="sr-only">{s.label}</dt>
                 <dd class="m-0">
@@ -104,7 +101,7 @@ const studyStats = [
           这个技能把那堆默认值，换成决定。
         </p>
         <p class="mt-7 max-w-[58ch] text-[1.02rem] leading-relaxed opacity-75">
-          它从 {STUDY.sites} 个精选站点（{STUDY.sources}）里提炼出二十个研究方向，把每一个决定都摊在桌面上让你看见，再用一个真实的浏览器检查器确认它真的做到了。
+          它把自由发挥换成一套有边界的系统：六类业务、十一种实测过的首屏版式、按行业发出的配色与字体，以及真实浏览器里逐条量出来的验收标准。
         </p>
         <p class="mt-8">
           <a
@@ -121,24 +118,34 @@ const studyStats = [
   <!-- ④ 抽牌 + 库规模 -->
   <section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-8 lg:py-24">
     <div data-reveal>
-      <DirectionDeal client:visible />
+      <h2 class="t-h2 max-w-[20ch]">先分类，再按行业发牌</h2>
+      <p class="t-lead mt-4 max-w-[58ch]">
+        业务类型决定页面能拿什么效果，行业决定配色、字体与照片。两者都由脚本发出，Agent 只能在这个范围内做选择。
+      </p>
     </div>
 
-    <div class="mt-16 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+    <div class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {
-        LIBRARY.slice(0, 8).map((stat) => (
-          <div class="flex items-start gap-4">
-            <span class="mt-1 block size-2.5 shrink-0 bg-accent" aria-hidden="true" />
-            <div>
-              <p class="text-[1.75rem] font-extrabold leading-none tracking-tight tabular-nums">
-                {stat.value}
-              </p>
-              <p class="mt-1.5 text-[0.9rem] font-semibold">{stat.label}</p>
-              <p class="t-meta mt-0.5">{stat.note}</p>
-            </div>
+        PAGE_KINDS.map((row, i) => (
+          <div data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <p class="mono text-[0.875rem] font-medium text-accent">{row.kind}</p>
+            <p class="mt-2 max-w-[40ch] text-[0.9rem] leading-relaxed text-ink-2">{row.note}</p>
           </div>
         ))
       }
+    </div>
+
+    <div class="mt-14 border-t border-ink/15 pt-8" data-reveal>
+      <p class="text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-ink-2">
+        deal.mjs 的十一种首屏版式
+      </p>
+      <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
+        {
+          HERO_LAYOUTS.map((name) => (
+            <li class="mono bg-ground-2 px-2.5 py-1 text-[0.8125rem] text-ink-2">{name}</li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -193,46 +200,67 @@ const studyStats = [
   <!-- ⑥ 技能速览：行式列表，与卡片网格区分 -->
   <section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-8 lg:py-24">
     <SectionHead
-      title="一个技能只做一件事，你不必全都装"
-      lead="默认技能负责做设计，其余的技能各管一段：改造旧项目、先出图再写码、治半成品输出，以及三种已经确定的视觉方向。"
+      title="一个仓库，一个技能"
+      lead="design-taste-frontend 现在是仓库里唯一的技能。旧技能都搬到了独立仓库，安装名保持不变。"
     />
     <div class="mt-12">
+      <a
+        href="/skills"
+        class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,3fr)_auto]"
+        data-reveal
+      >
+        <span class="flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-tight">
+          <span
+            aria-hidden="true"
+            class="block size-2.5 shrink-0 bg-accent transition-transform duration-200 group-hover:scale-150"
+          />
+          {DEFAULT_SKILL.label}
+        </span>
+        <span class="col-span-2 text-[0.9rem] text-ink-2 lg:col-span-1">{DEFAULT_SKILL.tagline}</span>
+        <span class="mono col-span-2 text-[0.8125rem] text-ink-3 lg:col-span-1">
+          {DEFAULT_SKILL.installName}
+        </span>
+        <span
+          aria-hidden="true"
+          class="justify-self-end text-[1.1rem] opacity-40 transition-opacity group-hover:opacity-100"
+        >
+          →
+        </span>
+      </a>
+
       {
-        quickRows.map((skill, i) => (
+        MOVED_GROUPS.map((group, i) => (
           <a
-            href="/skills"
-            class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,3fr)_auto]"
+            href={group.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-ink/15 py-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,3fr)_auto]"
             data-reveal
-            style={`--reveal-delay:${i * 35}ms`}
+            style={`--reveal-delay:${(i + 1) * 35}ms`}
           >
             <span class="flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-tight">
               <span
                 aria-hidden="true"
-                class="block size-2.5 shrink-0 bg-accent transition-transform duration-200 group-hover:scale-150"
+                class="block size-2.5 shrink-0 bg-ink/25 transition-transform duration-200 group-hover:scale-150"
               />
-              {skill.label}
-              {skill.badge && (
-                <span class="bg-ink-surface px-1.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-on-ink">
-                  {skill.badge}
-                </span>
-              )}
+              {group.title}
             </span>
-            <span class="col-span-2 text-[0.9rem] text-ink-2 lg:col-span-1">{skill.tagline}</span>
+            <span class="col-span-2 text-[0.9rem] text-ink-2 lg:col-span-1">{group.note}</span>
             <span class="mono col-span-2 text-[0.8125rem] text-ink-3 lg:col-span-1">
-              {skill.installName}
+              {group.repoLabel}
             </span>
             <span
               aria-hidden="true"
               class="justify-self-end text-[1.1rem] opacity-40 transition-opacity group-hover:opacity-100"
             >
-              →
+              ↗
             </span>
           </a>
         ))
       }
     </div>
     <p class="t-meta mt-4">
-      完整的技能说明、使用场景与历史版本在<a href="/skills" class="link ml-1">技能库</a>。
+      完整的技能说明、迁出去向与各自的安装命令在<a href="/skills" class="link ml-1">技能库</a>。
     </p>
   </section>
 
@@ -315,23 +343,24 @@ const studyStats = [
   <!-- ⑨ 快速安装 -->
   <section class="mx-auto max-w-[1240px] px-5 py-16 lg:px-8 lg:py-24">
     <SectionHead
-      title="一行命令，装齐全部技能"
-      lead="npx skills CLI 会扫描仓库的 skills/ 目录，所以代码类与图像生成类技能的安装方式是同一套。"
+      title="一行命令，装上默认技能"
+      lead="npx skills CLI 用安装名找到技能。装好之后，让 Agent 构建或改造一个公司网站，它会在交付前跑完检查器与完成闸门。"
     />
     <div class="mt-10 grid gap-7 lg:grid-cols-2">
       <div data-reveal>
         <CodeBlock
-          code="npx skills add https://github.com/Leonxlnx/taste-skill"
-          fileLabel="install-all.sh"
-          note="装上仓库里的全部技能"
+          code={`npx skills add https://github.com/Leonxlnx/taste-skill \\
+  --skill "design-taste-frontend"`}
+          fileLabel="install.sh"
+          note="安装仓库里唯一的技能"
         />
       </div>
       <div data-reveal style="--reveal-delay:90ms">
         <CodeBlock
-          code={`npx skills add https://github.com/Leonxlnx/taste-skill \\
-  --skill "design-taste-frontend"`}
-          fileLabel="install-one.sh"
-          note="只装默认技能；把 --skill 换成别的安装名就是别的技能"
+          code={`node scripts/start.mjs deal --page software
+node scripts/gate.mjs index.html`}
+          fileLabel="build.sh"
+          note="按业务类型发牌，再用完成闸门收尾"
         />
         <p class="t-meta mt-5">
           完整安装方式（含 Claude Code 与 Codex 插件、软链安装、前置要求）在<a
