@@ -26,6 +26,7 @@
   --ts-rule-on-ink: rgba(236, 234, 226, 0.26);
 
   --ts-accent: #c9f74f;
+  --ts-accent-text: #3f5200;
   --ts-accent-ink: #14140f;
   /* signal 是语义色，只在「判失败 / 警告」这类标记上用，不参与装饰 */
   --ts-signal: #c2341b;
@@ -45,6 +46,7 @@
   --ts-rule-on-ink: rgba(244, 242, 234, 0.22);
 
   --ts-accent: #c9f74f;
+  --ts-accent-text: #c9f74f;
   --ts-accent-ink: #0b0b0c;
   --ts-signal: #ff6a4d;
   --ts-rule: rgba(244, 242, 234, 0.18);
@@ -59,6 +61,7 @@
   --color-ink-surface: var(--ts-ink-surface);
   --color-on-ink: var(--ts-on-ink);
   --color-accent: var(--ts-accent);
+  --color-accent-text: var(--ts-accent-text);
   --color-accent-ink: var(--ts-accent-ink);
   --color-signal: var(--ts-signal);
   --color-rule: var(--ts-rule);
