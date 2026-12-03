@@ -12,7 +12,11 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   style="background:color-mix(in srgb, var(--ts-ground) 84%, transparent); backdrop-filter:blur(14px) saturate(1.5); -webkit-backdrop-filter:blur(14px) saturate(1.5);"
 >
   <nav class="mx-auto flex h-[68px] max-w-[1240px] items-center gap-4 px-5 lg:px-8" aria-label="主导航">
-    <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.shortName} 首页`}>
+    <a
+      href="/"
+      class="-my-2 flex shrink-0 items-center gap-2.5 py-2"
+      aria-label={`${SITE.shortName} 首页`}
+    >
       <img src="/images/logo.webp" alt="" width="28" height="28" class="size-7" />
       <span class="text-[0.95rem] font-extrabold leading-none tracking-tight">Taste Skill</span>
     </a>
@@ -49,7 +53,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
         <span aria-hidden="true">↗</span>
       </a>
       <ThemeToggle client:load />
-      <MobileNav client:load items={NAV} github={LINKS.upstreamRepo} />
+      <MobileNav client:load items={NAV} github={LINKS.upstreamRepo} currentPath={path} />
     </div>
   </nav>
 </header>

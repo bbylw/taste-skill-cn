@@ -61,7 +61,7 @@ const homeStats = [
             src="/images/examples/coffee-storefront.webp"
             alt="由 taste-skill 构建的咖啡店落地页：深色底，超大标题写着 TWENTY SEATS AND A ROASTER，下方是一幅手绘的店铺立面"
             width="1200"
-            height="701"
+            height="696"
             class="breathe w-full"
             loading="eager"
             fetchpriority="high"
@@ -168,7 +168,7 @@ const homeStats = [
               <span
                 aria-hidden="true"
                 class="absolute left-0 top-0 bg-ground px-2.5 py-1 text-[0.8125rem] font-semibold text-ink"
-                style={{ marginLeft: `clamp(0px, ${i * 5}vw, 5rem)` }}
+                style={{ marginLeft: `clamp(0px, ${i * 3}vw, 12rem)` }}
               >
                 {step.name}
               </span>
@@ -284,8 +284,8 @@ const homeStats = [
               <img
                 src={ex.image}
                 alt={ex.alt}
-                width="1200"
-                height="701"
+                width={ex.width}
+                height={ex.height}
                 class="w-full"
                 loading="lazy"
                 decoding="async"
@@ -330,8 +330,8 @@ const homeStats = [
         <img
           src="/images/tastecode.webp"
           alt="TasteCode 的宣传图：Taste Skill 作为桌面应用，内置设计 Agent"
-          width="1200"
-          height="600"
+          width="1800"
+          height="400"
           class="w-full"
           loading="lazy"
           decoding="async"
@@ -464,7 +464,8 @@ node scripts/gate.mjs index.html`}
                     target="_blank"
                     rel="noopener noreferrer"
                     title={login}
-                    class="relative grid size-10 place-items-center overflow-hidden bg-ink-surface text-on-ink transition-transform duration-200 hover:-translate-y-0.5"
+                    aria-label={`GitHub 用户 ${login}`}
+                    class="relative grid size-11 place-items-center overflow-hidden bg-ink-surface text-on-ink transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <span aria-hidden="true" class="text-[0.8125rem] font-bold uppercase">
                       {login.slice(0, 1)}
@@ -472,9 +473,9 @@ node scripts/gate.mjs index.html`}
                     <img
                       src={`https://github.com/${login}.png`}
                       alt=""
-                      width="40"
-                      height="40"
-                      class="absolute inset-0 size-10 object-cover"
+                      width="44"
+                      height="44"
+                      class="absolute inset-0 size-11 object-cover"
                       loading="lazy"
                       decoding="async"
                       data-fallback

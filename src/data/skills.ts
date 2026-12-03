@@ -51,18 +51,23 @@ export const SKILL_CONTENTS: { k: string; v: string }[] = [
   },
 ];
 
-/** 已迁出本仓库的技能：安装名不变，只是换了仓库 */
+/** 已迁出默认仓库或状态发生变化的安装名 */
 export type MovedGroup = {
+  /** 分组状态标签，例如「已迁出」「已合并或移除」 */
+  kicker: string;
   title: string;
   note: string;
   repoLabel: string;
   repoUrl: string;
   code: string;
+  /** 代码块上方的一句话说明 */
+  codeNote?: string;
   items: { name: string; installName: string; note: string }[];
 };
 
 export const MOVED_GROUPS: MovedGroup[] = [
   {
+    kicker: '已迁出',
     title: '经典技能',
     note: '七个旧技能整体搬到独立仓库，安装名与文件都没有变。',
     repoLabel: 'Leonxlnx/taste-skill-classics',
@@ -107,6 +112,7 @@ export const MOVED_GROUPS: MovedGroup[] = [
     ],
   },
   {
+    kicker: '已迁出',
     title: '图像生成技能',
     note: '只产出设计图、不写代码，四个技能整体搬到独立仓库。',
     repoLabel: 'Leonxlnx/imagegen-skills',
@@ -136,11 +142,13 @@ export const MOVED_GROUPS: MovedGroup[] = [
     ],
   },
   {
+    kicker: '状态变化',
     title: '已合并或移除',
     note: '两个旧安装名不再单独存在。',
     repoLabel: 'Leonxlnx/taste-skill',
     repoUrl: 'https://github.com/Leonxlnx/taste-skill',
     code: 'npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"',
+    codeNote: '已并入默认技能，安装它即可',
     items: [
       {
         name: 'redesign-existing-projects',

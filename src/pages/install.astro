@@ -33,11 +33,11 @@ import { LINKS } from '../data/site';
   <section class="band band-fill">
     <div class="mx-auto max-w-[1240px] px-5 py-14 lg:px-8 lg:py-16">
       <h2 class="t-h2 max-w-[20ch]">跑之前，先确认这几件事</h2>
-      <dl class="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+      <dl class="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {
           REQUIREMENTS.map((r, i) => (
             <div data-reveal style={`--reveal-delay:${i * 60}ms`}>
-              <dt class="text-[0.8125rem] font-bold uppercase tracking-[0.12em] opacity-60">
+              <dt class="text-[0.8125rem] font-bold uppercase tracking-[0.12em] opacity-70">
                 {r.label}
               </dt>
               <dd class="m-0 mt-2">
@@ -70,7 +70,10 @@ import { LINKS } from '../data/site';
             <p class="mt-2 mb-4 max-w-[58ch] text-[0.875rem] leading-relaxed text-ink-2">
               {cmd.note}
             </p>
-            <CodeBlock code={cmd.code} />
+            <CodeBlock
+              code={cmd.code}
+              fileLabel={cmd.lang === 'shell' ? 'bash' : cmd.lang === 'claude' ? 'Claude Code' : 'Codex'}
+            />
           </div>
         ))
       }
@@ -85,18 +88,18 @@ import { LINKS } from '../data/site';
         lead="如果你在 Claude Code 或 Codex 里工作，整套装成插件更省事：技能都带命名空间前缀，不会和你已有的技能撞名。"
       />
       <div class="mt-11 grid gap-10 lg:grid-cols-3 lg:gap-x-10">
-      {
-        PLUGIN_COMMANDS.map((cmd, i) => (
-          <div data-reveal style={`--reveal-delay:${i * 70}ms`}>
-            <h3 class="text-[1.05rem] font-extrabold tracking-tight">{cmd.label}</h3>
-            <p class="mt-2 mb-4 text-[0.875rem] leading-relaxed text-ink-2">{cmd.note}</p>
-            <CodeBlock
-              code={cmd.code}
-              fileLabel={cmd.lang === 'claude' ? 'Claude Code' : cmd.lang === 'codex' ? 'Codex' : 'bash'}
-            />
-          </div>
-        ))
-      }
+        {
+          PLUGIN_COMMANDS.map((cmd, i) => (
+            <div data-reveal style={`--reveal-delay:${i * 70}ms`}>
+              <h3 class="text-[1.05rem] font-extrabold tracking-tight">{cmd.label}</h3>
+              <p class="mt-2 mb-4 text-[0.875rem] leading-relaxed text-ink-2">{cmd.note}</p>
+              <CodeBlock
+                code={cmd.code}
+                fileLabel={cmd.lang === 'claude' ? 'Claude Code' : cmd.lang === 'codex' ? 'Codex' : 'bash'}
+              />
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
@@ -142,7 +145,7 @@ import { LINKS } from '../data/site';
                 d: '安装名没变过，所以「重跑一次」就是升级；不需要修改任何脚本或配置。',
               },
             ].map((item, i) => (
-              <li class="py-4" data-reveal style={`--reveal-delay:${140 + i * 50}ms`}>
+              <li class="border-t border-ink/15 py-4" data-reveal style={`--reveal-delay:${140 + i * 50}ms`}>
                 <p class="text-[1rem] font-extrabold tracking-tight">{item.t}</p>
                 <p class="mt-1.5 max-w-[56ch] text-[0.9rem] leading-relaxed text-ink-2">{item.d}</p>
               </li>

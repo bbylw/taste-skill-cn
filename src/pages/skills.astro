@@ -70,7 +70,7 @@ const total = 1 + MOVED_GROUPS.reduce((n, group) => n + group.items.length, 0);
           <ul class="mt-5 list-none p-0">
             {
               SKILL_CONTENTS.map((row) => (
-                <li class="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-4 py-3">
+                <li class="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-4">
                   <span class="mono text-[0.8125rem] font-medium text-ink">{row.k}</span>
                   <span class="text-[0.9rem] leading-relaxed text-ink-2">{row.v}</span>
                 </li>
@@ -90,7 +90,7 @@ const total = 1 + MOVED_GROUPS.reduce((n, group) => n + group.items.length, 0);
           <div class="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
             <div data-reveal>
               <p class="text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-ink-2">
-                已迁出 · {group.items.length} 个安装名
+                {group.kicker} · {group.items.length} 个安装名
               </p>
               <h2 class="t-h2 mt-4">{group.title}</h2>
               <p class="mt-5 max-w-[46ch] text-[1.02rem] leading-relaxed text-ink-2">{group.note}</p>
@@ -104,7 +104,11 @@ const total = 1 + MOVED_GROUPS.reduce((n, group) => n + group.items.length, 0);
               </p>
             </div>
             <div data-reveal style="--reveal-delay:100ms">
-              <CodeBlock code={group.code} fileLabel="install.sh" note="从新仓库按原安装名安装" />
+              <CodeBlock
+                code={group.code}
+                fileLabel="install.sh"
+                note={group.codeNote ?? '从新仓库按原安装名安装'}
+              />
               <ul class="mt-6 list-none p-0">
                 {group.items.map((item) => (
                   <li class="border-t border-ink/15 py-4">

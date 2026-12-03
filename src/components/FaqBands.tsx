@@ -26,16 +26,16 @@ export default function FaqBands() {
         const style = BAND_STYLES[i % BAND_STYLES.length]!;
         return (
           <div key={item.q} className={style}>
-            <div className="relative">
+            <div className="relative mx-auto max-w-[1240px]">
               {/* 阶梯标签：沿对角线逐级错开，取代 eyebrow 与编号 */}
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-0 -translate-y-full bg-ground px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight text-ink"
+                className="absolute left-5 top-0 -translate-y-full whitespace-nowrap bg-ground px-2.5 py-1 text-[0.8125rem] font-semibold leading-tight text-ink lg:left-8"
                 style={{ marginLeft: TAB_OFFSETS[i % TAB_OFFSETS.length] }}
               >
                 {item.tag}
               </span>
-              <h3 className="m-0">
+              <h2 className="m-0">
                 <button
                   type="button"
                   id={buttonId}
@@ -57,7 +57,7 @@ export default function FaqBands() {
                     ＋
                   </span>
                 </button>
-              </h3>
+              </h2>
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div

@@ -38,7 +38,7 @@ export default function ThemeToggle({ label = '切换明暗主题' }: { label?: 
       aria-label={label}
       aria-pressed={mounted ? isDark : undefined}
       title={isDark ? '切换到亮色' : '切换到暗色'}
-      className="grid size-9 cursor-pointer place-items-center rounded-ctl text-ink-2 transition-colors duration-200 hover:bg-ink-surface hover:text-on-ink"
+      className="grid size-11 cursor-pointer place-items-center rounded-ctl text-ink-2 transition-colors duration-200 hover:bg-ink-surface hover:text-on-ink"
     >
       {/* 两个图标都渲染，靠 data-theme 切换，避免水合前后跳动 */}
       <svg

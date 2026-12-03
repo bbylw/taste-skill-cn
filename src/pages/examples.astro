@@ -35,8 +35,8 @@ const spans = ['lg:col-span-12', 'lg:col-span-7', 'lg:col-span-5', 'lg:col-span-
               <img
                 src={ex.image}
                 alt={ex.alt}
-                width="1200"
-                height="701"
+                width={ex.width}
+                height={ex.height}
                 class="w-full"
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
@@ -85,22 +85,22 @@ const spans = ['lg:col-span-12', 'lg:col-span-7', 'lg:col-span-5', 'lg:col-span-
           [
             {
               t: 'Böhne & Söhne · 店面',
-              d: '方向「又响又平」：平涂的深色底、能找到的最重字体、抠出来的手绘立面。首屏就是一个视觉焦点。',
+              d: '深色平涂底、能找到的最重字体、抠出来的手绘立面；首屏就是一个视觉焦点。',
             },
             {
               t: 'Nachtschicht · 日期',
-              d: '方向「接触印相样张」：档案照片做成单色网格，把信息直接压在画面上，而不是挂在旁边。',
+              d: '档案照片做成单色网格，信息直接压在画面上，而不是挂在旁边。',
             },
             {
               t: 'Böhne & Söhne · 烘焙度',
-              d: '方向「大小不一的照片」：四张真实照片逐级放大，用尺度本身讲清四个阶段。',
+              d: '四张真实照片逐级放大，用尺度本身讲清四个阶段。',
             },
             {
               t: 'Böhne & Söhne · 柜台问答',
-              d: '方向「色彩章节」：整幅色带承担分区，小标签沿对角线错开，取代了编号与细线。',
+              d: '整幅色带承担分区，小标签沿对角线错开，取代了编号与细线。',
             },
           ].map((row) => (
-            <li class="grid gap-1 py-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8">
+            <li class="grid gap-1 border-t border-ink/15 py-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8">
               <span class="text-[1.02rem] font-extrabold tracking-tight">{row.t}</span>
               <span class="text-[0.9rem] leading-relaxed text-ink-2">{row.d}</span>
             </li>
